@@ -73,12 +73,42 @@ function formatDate(d) {
       <div class="rel-grid">
         <div class="rel-text">
           <h2>Design is giving <em>form</em> to relationships.</h2>
-          <p>Most UX stops at screens. I work from objects — the things that persist, relate, and transform across a product's surface. The interface is a consequence of that thinking, not the starting point. As AI learns to generate UI, the objects underneath become the designer's most important work.</p>
+          <p>I work from objects rather than starting with screens — the things that persist, relate, and transform across a product's surface. The interface is a consequence of that thinking, not the starting point. As artificial intelligence makes interface generation easier, the objects underneath become increasingly important design decisions.</p>
         </div>
         <canvas id="relCanvas"></canvas>
       </div>
     </div>
   </div>
+
+
+  <section id="methodology" aria-labelledby="methodology-title">
+    <div class="section-wrap">
+      <div class="section-label">— How I work</div>
+      <div class="method-intro">
+        <h2 id="methodology-title">Designing for people <em>and intelligent agents.</em></h2>
+        <div>
+          <p>Research and usability testing remain fundamental to my practice. I extend them by making product knowledge structured, persistent, and useful to both people and artificial intelligence agents.</p>
+          <p>Using OOUX and ORCA, I define the objects people interact with, their relationships, actions, and attributes. I connect design decisions to evidence, implementation, and validation, so the reasoning behind a product survives the handoff.</p>
+        </div>
+      </div>
+      <ol class="method-steps" aria-label="My design and delivery process">
+        <li><h3>Understand</h3><p>Observe users, business needs, and existing behavior.</p></li>
+        <li><h3>Model</h3><p>Identify objects, map relationships, and define what people can do.</p></li>
+        <li><h3>Decide</h3><p>Record the rationale, alternatives, assumptions, and expected outcomes.</p></li>
+        <li><h3>Build</h3><p>Give agents shared knowledge, clear constraints, and human approval gates.</p></li>
+        <li><h3>Validate</h3><p>Separate technical checks from usability and business outcomes.</p></li>
+      </ol>
+      <div class="method-loop">
+        <span aria-hidden="true" class="method-loop-arrow">↺</span>
+        <div><h3>Evidence can change the model.</h3><p>When an agent identifies a contradiction, it surfaces the evidence and affected decisions. I review the alternatives, revise the model or implementation if needed, and repeat relevant checks. The original reasoning stays available in the project history.</p></div>
+      </div>
+      <div class="method-fit">
+        <div><h3>Where it adds value</h3><p>Complex products with interconnected objects, multiple user roles, evolving requirements, and several collaborators. For small or reversible changes, I keep the process lightweight.</p></div>
+        <div><h3>What I am testing</h3><p>Whether this approach reduces rework, helps people and agents continue each other's work, catches incorrect assumptions earlier, and improves delivery and user outcomes.</p></div>
+      </div>
+      <p class="method-evidence">My first healthcare website pilot has exercised the decision, implementation, and release process. Its user and business outcomes are not yet established; the methodology is a working hypothesis, not a claim of superiority over traditional user experience practice.</p>
+    </div>
+  </section>
 
   <!-- ═══════════════════════════════════
        DYNAMIC BLOG STRIP
@@ -384,6 +414,25 @@ function formatDate(d) {
     height: 300px;
     display: block;
   }
+
+
+  /* ── METHOD ── */
+  #methodology { background: var(--color-bg); border-top: 1px solid var(--color-border); }
+  .method-intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .method-intro h2 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.15; }
+  .method-intro h2 em { color: var(--color-accent); }
+  .method-intro p, .method-steps p, .method-loop p, .method-fit p, .method-evidence { font-size: 0.86rem; line-height: 1.8; color: var(--color-text); }
+  .method-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 3rem; list-style: none; }
+  .method-steps li { min-width: 0; background: var(--color-surface); padding: 1.15rem; }
+  .method-steps h3 { font-size: 1.2rem; font-weight: 400; margin-bottom: 0.65rem; }
+  .method-steps p { font-size: 0.77rem; }
+  .method-loop { display: flex; align-items: flex-start; gap: 1.15rem; border-left: 2px solid var(--color-accent); padding: 1.1rem 1.4rem; background: var(--color-surface); margin-top: 1rem; }
+  .method-loop-arrow { font-size: 1.8rem; line-height: 1; color: var(--color-accent); flex-shrink: 0; }
+  .method-loop h3, .method-fit h3 { font-weight: 400; font-size: 1.35rem; margin-bottom: 0.5rem; }
+  .method-fit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); margin-top: 2.75rem; }
+  .method-evidence { border-top: 1px solid var(--color-border); padding-top: 1.25rem; margin-top: 2rem; font-size: 0.78rem; }
+  @media (max-width: 960px) { .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .method-steps li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .method-intro, .method-fit, .method-steps { grid-template-columns: 1fr; } .method-steps li:last-child { grid-column: auto; } .method-loop { padding: 1rem; } }
 
   /* ── BLOG STRIP ── */
   .blog-strip {
