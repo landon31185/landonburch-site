@@ -33,3 +33,12 @@ Each version changes one thing and answers one question.
 - Label the sentence as an example
 - Connect the menu cards to real pages
 - Test in Safari and on a real phone
+
+## How we work on this
+
+- One change per commit. One scene, one idea, or one fix
+- Commit before starting the next change, and before switching tasks
+- Commit messages say what changed and why, in one line (for example, `Scene 4: move phone off the bubble`)
+- Each version gets a row in the table above, with its commit hash
+- After each push, check the Vercel preview on a phone before the next change
+- Only merge to `master` when the story is ready to go live
