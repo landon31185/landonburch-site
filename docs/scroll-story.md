@@ -21,11 +21,11 @@ The home page follows one word, "application", from a renter's sentence to an ob
 
 Each version changes one thing and answers one question.
 
-| Tag | What changed | Question |
-| --- | --- | --- |
-| `story-draft-1` | All eight scenes, code-drawn | Can one noun carry the whole story? |
-| `story-draft-1b` | Animated card menu | Does the menu teach objects and actions? |
-| `story-draft-2` (next) | Landon's pen drawings in the first and last scenes | Do pen lines and code lines look like one world? |
+| Version | Commit | What changed | Question |
+| --- | --- | --- | --- |
+| Draft 1 | `d1e4e89` | All eight scenes, code-drawn | Can one noun carry the whole story? |
+| Draft 1b | `e4e7ed5` | Animated card menu | Does the menu teach objects and actions? |
+| Draft 2 (next) | | Landon's pen drawings in the first and last scenes | Do pen lines and code lines look like one world? |
 
 ## Before this goes live
 
