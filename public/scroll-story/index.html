@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>From sentence to screen, draft 1</title>
+<meta name="claude:search" content="A hand-drawn, scroll-driven portfolio home page draft. One sentence from a renter becomes highlighted nouns, an object map, an outcome bet, a phone screen and a chat-generated interface, then the view pulls back to the renter. Wobbly pen illustration on a warm paper ground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Shantell+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fffaf0;--ink:#2a211c;--field:#a34a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Shantell Sans",ui-rounded,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.08;margin:0 0 .35em;text-wrap:balance}
+#story{height:1000vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f3dcb8}
+#art{position:absolute;inset:0;width:100%;height:100%;display:block}
+#art text{font-family:"Shantell Sans",ui-rounded,sans-serif;font-weight:700;fill:var(--ink)}
+#art[data-f="0"] .b1,#art[data-f="0"] .b2,#art[data-f="1"] .b0,#art[data-f="1"] .b2,#art[data-f="2"] .b0,#art[data-f="2"] .b1{display:none}
+#caps{position:absolute;left:0;right:0;bottom:0;height:30%;min-height:205px;background:var(--field);color:#fff8ec}
+#caps div{position:absolute;inset:0;padding:20px 20px 16px;opacity:0;max-width:620px;visibility:hidden}
+#caps h1,#caps h2{font-size:clamp(25px,6.6vw,44px)}#caps p{margin:0}
+#pen{position:absolute;top:12px;right:12px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);font:500 15px "Shantell Sans",sans-serif;cursor:pointer}
+#pen:focus-visible{outline:3px solid #1f5fd6;outline-offset:3px}
+@media(min-width:900px){#caps{top:0;right:auto;width:35%;height:auto}#caps div{padding:0 44px;display:flex;flex-direction:column;justify-content:center}#caps p{font-size:20px}#caps h1{font-size:50px}#pen{top:auto;bottom:16px;right:16px}}
+#end{padding:64px 20px 80px;max-width:760px;margin:auto}#end h2{font-size:34px}#end li{margin:.5em 0}
+</style></head><body>
+<main><section id="story"><div id="stage">
+<svg id="art" data-f="0" role="img" aria-label="Hand-drawn story: a renter's sentence becomes an object map, a screen, and a chat reply on her phone"></svg>
+<div id="caps">
+<div><h1>I turn what people say into things they can use.</h1><p>Scroll to follow one sentence from a renter to a working interface.</p></div>
+<div><h2>It starts with a sentence</h2><p>In an interview, a renter tells me what keeps bugging her.</p></div>
+<div><h2>I listen for nouns and verbs</h2><p>Blue nouns are the things she cares about. Green verbs are what she needs to do with them.</p></div>
+<div><h2>The nouns become an object map</h2><p>Each object gets its details in yellow and its actions in green. One object she never named turns up too: the review.</p></div>
+<div><h2>Then I place a bet</h2><p>If she does this, she gets that, and the business gets this. It’s Connor Joyce’s User Outcome Connection.</p></div>
+<div><h2>The map becomes a screen</h2><p>I’m not inventing parts here. The pieces were already on the map.</p></div>
+<div><h2>Or the screen builds itself</h2><p>She asks a question in chat, and the same objects assemble into her answer.</p></div>
+<div><h2>And it lands back with her</h2><p>Does she check it herself now? That’s the first thing I’d measure.</p></div>
+</div>
+<button id="pen" type="button">Pen: loose</button>
+</div></section>
+<section id="end"><h2>Draft 1: what to react to</h2>
+<ul><li>Can you follow one word, “application”, the whole way through?</li><li>Which pen feels like yours? Tap the button on the story to switch.</li><li>Does the pull-back at the end land?</li></ul>
+<p>The renter, her sentence and the numbers are made up for this draft. The drawings are code stand-ins for real pen drawings.</p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',svg=$('#art');
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const gen=rough.generator(),INK='#2a211c',PAPER='#fffaf0',BLUE='#8fc4ff',GREEN='#a5dc8f',YEL='#ffdb6e',CLAY='#d9713f';
+const pens=[['neat',.5,.5],['loose',1.5,1.2],['scribbly',3,2.2]];let pen=1;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const d=(kind,args,seed,k=1)=>{const o={seed,roughness:pens[pen][1]*k,bowing:pens[pen][2]};return gen[kind](...args,o).sets.filter(s=>s.type==='path').map(s=>gen.opsToPath(s)).join('')};
+
+// One pen: three slightly different drawings of each shape, cycled for the wobble
+const inks=[];
+function ink(p,kind,args,{fill,w=5,k=1,dash,stroke=INK}={}){
+  const g=el('g',{},p),seed=inks.length*7+3;
+  if(fill){const c=gen[kind](...args,{seed:1,roughness:0,bowing:0,disableMultiStroke:true}).sets[0];el('path',{d:gen.opsToPath(c).replace(/(?!^)M[^A-Z]+/g,''),fill,transform:'translate(4 5)'},g)}
+  const ps=[0,1,2].map(i=>el('path',{class:'b'+i,fill:'none',stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',...(dash?{'stroke-dasharray':dash}:{})},g));
+  const draw=()=>ps.forEach((e,i)=>e.setAttribute('d',d(kind,args,seed+i,k)));inks.push(draw);draw();return g}
+const text=(p,s,x,y,size,a={})=>{const t=el('text',{x,y,'font-size':size,'text-anchor':'middle',...a},p);t.textContent=s;return t};
+
+const cam=el('g',{},svg),room=el('g',{},cam),paperBg=el('rect',{x:-6000,y:-6000,width:14000,height:14000,fill:PAPER,opacity:0},cam),paper=el('g',{},cam),front=el('g',{},cam);
+
+// ---- Room (1000 x 1000) ----
+el('rect',{x:-4000,y:-4000,width:9000,height:9000,fill:'#f3dcb8'},room);
+ink(room,'rectangle',[60,90,290,340],{fill:'#263a66',w:7});
+const night=el('g',{},room),moon=el('g',{},room);
+[[100,140],[310,130],[120,270],[300,250]].forEach(([x,y])=>ink(room,'circle',[x,y,7],{stroke:'#fff3c9',w:4}));
+ink(room,'circle',[215,215,104],{fill:'#fff0b8',w:5});
+ink(night,'ellipse',[205,235,190,66],{fill:'#7f8db0',w:4});ink(night,'ellipse',[255,205,130,56],{fill:'#7f8db0',w:4});
+ink(room,'linearPath',[[[62,390],[110,350],[160,392],[205,392],[205,340],[262,340],[262,392],[305,360],[348,392]]],{w:5,stroke:'#fff3c9'});
+ink(room,'line',[205,90,205,430],{w:7});ink(room,'line',[45,436,365,436],{w:9});
+room.append(night);
+// person
+const early=el('g',{},room),late=el('g',{},room);
+ink(room,'path',['M330 850 C335 700 400 655 490 650 C580 655 650 705 655 850 Z'],{fill:CLAY,w:6});
+ink(room,'path',['M462 600 L460 665 Q492 690 524 665 L522 600 Z'],{fill:'#c98a62',w:5});
+ink(room,'path',['M398 640 C370 520 390 410 495 408 C602 410 618 520 588 640 C560 655 430 655 398 640 Z'],{fill:'#3b2a24',w:5});
+ink(room,'ellipse',[493,535,148,176],{fill:'#d89b72',w:5});
+ink(room,'path',['M420 520 C425 450 470 445 500 470 C535 445 565 470 567 520 C540 500 520 490 500 480 C470 500 445 505 420 520 Z'],{fill:'#3b2a24',w:4});
+const sad=el('g',{},room),glad=el('g',{},room);
+ink(sad,'circle',[468,538,9],{fill:INK,w:4});ink(sad,'circle',[522,538,9],{fill:INK,w:4});ink(sad,'line',[454,520,476,512],{w:5});ink(sad,'line',[514,512,536,520],{w:5});ink(sad,'path',['M474 590 Q495 574 517 590'],{w:5});
+ink(glad,'path',['M462 542 Q472 528 482 542'],{w:5});ink(glad,'path',['M514 542 Q524 528 534 542'],{w:5});ink(glad,'path',['M466 576 Q497 616 528 574'],{w:6});
+// table
+el('rect',{x:-4000,y:830,width:9000,height:5000,fill:'#c98d56'},room);
+ink(room,'line',[-900,830,1900,830],{w:8});
+ink(room,'path',['M110 750 L118 836 L196 836 L204 750 Z'],{fill:'#fff',w:5});ink(room,'path',['M204 768 C240 765 238 812 198 812'],{w:5});
+// before: hands down, stack of stubs, speech bubble
+room.append(early,late);
+ink(early,'path',['M365 745 C350 800 390 840 455 846'],{w:34,stroke:'#b95a2d',k:.4});ink(early,'path',['M620 745 C640 800 600 840 535 846'],{w:34,stroke:'#b95a2d',k:.4});
+[[660,800],[690,786],[672,770]].forEach(([x,y],i)=>{ink(early,'polygon',[[[x,y],[x+190,y-6],[x+205,y+46],[x-8,y+50]]],{fill:'#fff',w:4});if(i==2){ink(early,'line',[x+22,y+14,x+150,y+10],{w:4});ink(early,'line',[x+20,y+30,x+110,y+27],{w:4})}});
+ink(early,'path',['M430 60 C400 60 394 90 395 200 C394 320 400 345 440 346 L545 346 L540 412 L610 346 L920 346 C962 344 966 320 965 200 C966 80 960 58 920 58 Z'],{fill:PAPER,w:6});
+// after: arm holding phone
+ink(late,'path',['M365 745 C350 800 390 840 470 846'],{w:34,stroke:'#b95a2d',k:.4});
+ink(late,'path',['M620 740 C670 790 720 770 752 690'],{w:36,stroke:'#b95a2d',k:.4});
+ink(front,'path',['M722 676 C735 655 765 655 800 664 C812 672 806 690 790 690 C770 712 735 712 722 676 Z'],{fill:'#d89b72',w:4});
+
+// ---- Paper (1000 x 1000), sits in the bubble, then in her phone ----
+const T1={x:380,y:-97,s:.6},T2={x:645,y:462,s:.225};
+const sg=n=>el('g',{'data-k':n},paper),phone=sg('phone'),gchat=sg('chat'),gmap=sg('map'),gbet=sg('bet'),live=sg('live'),words=sg('words');
+ink(phone,'path',['M310 50 L690 50 Q735 50 735 95 L735 905 Q735 950 690 950 L310 950 Q265 950 265 905 L265 95 Q265 50 310 50 Z'],{fill:PAPER,w:9});
+ink(phone,'line',[460,76,540,76],{w:7});
+text(gchat,'Not yet. Here’s where it is:',306,248,29,{'text-anchor':'start'});
+ink(gchat,'rectangle',[290,272,420,468],{w:4,fill:'#fff'});
+ink(gchat,'rectangle',[296,800,408,82],{w:5});text(gchat,'ask anything',316,852,32,{'text-anchor':'start',opacity:.6});
+ink(gmap,'path',['M480 222 C440 130 230 130 190 216'],{w:5});ink(gmap,'path',['M520 222 C560 130 770 130 810 216'],{w:5});
+ink(gmap,'linearPath',[[[208,196],[188,220],[172,192]]],{w:5});ink(gmap,'linearPath',[[[828,192],[812,220],[792,196]]],{w:5});
+text(gmap,'has many',330,128,36);text(gmap,'gets one',670,128,36);
+text(gmap,'she never named',812,640,33);text(gmap,'this one',812,680,33);ink(gmap,'path',['M812 600 C822 585 806 575 812 552'],{w:5});ink(gmap,'linearPath',[[[798,568],[812,548],[828,568]]],{w:5});
+[['Behavior',208],['User outcome',448],['Business outcome',688]].forEach(([s,y])=>text(gbet,s,100,y,36,{'text-anchor':'start'}));
+ink(gbet,'rectangle',[100,466,800,120],{fill:'#fff',w:6});text(gbet,'she knows where she stands',500,542,48);
+ink(gbet,'rectangle',[100,706,800,120],{fill:'#f6b08a',w:6});text(gbet,'fewer “did you get it?” calls',500,782,48);
+[[380],[620]].forEach(([y])=>{ink(gbet,'line',[800,y-20,800,y+66],{w:6});ink(gbet,'linearPath',[[[780,y+44],[800,y+70],[820,y+44]]],{w:6})});
+
+// Things that travel. States: U sentence, M map, B bet, P screen, C chat. [x,y,w,h,label,size]
+const things={
+ stub:{c:BLUE,M:[40,230,290,100,'pay stubs',48],B:[100,50,240,78,'pay stubs',38],P:[300,606,400,72,'pay stubs',38],C:[306,540,388,62,'pay stubs: 2 received',34]},
+ app:{c:BLUE,M:[355,230,290,100,'application',48],B:[380,50,240,78,'application',38],P:[300,120,400,96,'application',50],C:[306,286,388,78,'application',46]},
+ review:{c:BLUE,dash:'14 12',M:[670,230,290,100,'review',48],B:[660,50,240,78,'review',38],P:[300,322,400,72,'review',38],C:[306,376,388,60,'review',34]},
+ send:{c:GREEN,M:[40,540,290,80,'send once',38],P:[300,810,400,88,'send a newer one',38],C:[306,662,388,66,'send a newer one',34]},
+ check:{c:GREEN,M:[355,540,290,80,'check status',38],B:[100,226,800,120,'she checks it herself',48],C:[380,116,322,82,'did it go through?',34]},
+ month:{c:YEL,from:'stub',M:[40,352,290,76,'month',38]},
+ amt:{c:YEL,from:'stub',M:[40,444,290,76,'amount',38],P:[300,690,400,70,'2 received',34]},
+ addr:{c:YEL,from:'app',M:[355,352,290,76,'address',38],P:[300,226,400,64,'123 Pacific St.',34]},
+ move:{c:YEL,from:'app',M:[355,444,290,76,'move-in date',38]},
+ status:{c:YEL,from:'review',M:[670,352,290,76,'status',38],P:[300,404,400,82,'day 2 of 3',42],C:[306,446,190,82,'day 2 of 3',32]},
+ who:{c:YEL,from:'review',M:[670,444,290,76,'who has it',38],P:[300,496,400,70,'with Dana',34],C:[504,446,190,82,'with Dana',32]}
+};
+const order=['U','U','H','M','B','P','C','C'];
+const lines=[['I keep',['sending','send'],'my'],[['pay stubs','stub'],', and I still'],['can’t',['tell','check'],'if my'],[['application','app'],['went through.','review']]];
+const meas=el('text',{'font-size':100,visibility:'hidden'},svg),wid={};
+const W=s=>wid[s]??=(meas.textContent=s,meas.getComputedTextLength()/100);
+function layout(){
+  for(const k in wid)delete wid[k];words.replaceChildren();live.replaceChildren();
+  for(const k in things){const b=things[k];delete b.U;delete b.H;for(const q of ['M','B','P','C'])if(b[q]?.auto)delete b[q]}
+  const F=60,sp=.28*F;
+  lines.forEach((ln,r)=>{const tk=ln.map(t=>Array.isArray(t)?t:[t]);let tot=tk.reduce((a,t,i)=>a+W(t[0])*F+(i&&t[0][0]!==','?sp:0),0),x=500-tot/2,y=322+r*88;
+    tk.forEach((t,i)=>{if(i&&t[0][0]!==',')x+=sp;const w=W(t[0])*F;
+      if(t[1]){const b=things[t[1]];b.U=[x-8,y+2,w+16,82,t[0],F,0,1];b.H=[...b.U];b.H[6]=t[1]==='review'?0:1}
+      else text(words,t[0],x,y+42+F*.35,F,{'text-anchor':'start'});x+=w})});
+  for(const k in things){const b=things[k],par=things[b.from];
+    let last=b.U||[...par.U.slice(0,6),0,0];b.U=b.U||last;b.H=b.H||last;
+    ['M','B','P','C'].forEach(s=>{if(b[s]){b[s]=[...b[s].slice(0,6),1,1]}else{const h=par&&par[s]||(k==='send'?things.stub[s]:k==='check'?things.app[s]:b.M);b[s]=[h[0]+10,h[1]+10,h[2]-20,h[3]-20,b.M[4],24,0,0];b[s].auto=1}});
+    b.g=el('g',{});b.from||b.c===GREEN?live.prepend(b.g):live.append(b.g);b.fill=el('rect',{fill:b.c},b.g);
+    b.ps=[0,1,2].map(i=>el('path',{class:'b'+i,fill:'none',stroke:INK,'stroke-width':5,'stroke-linecap':'round',...(b.dash?{'stroke-dasharray':b.dash}:{})},b.g));
+    b.ta=text(b.g,'',0,0,40);b.tb=text(b.g,'',0,0,40);b.key=''}
+}
+function drawThing(b,A,B,t,n){
+  const key=[A[0],B[0],A[1],B[1],A[4],B[4],t.toFixed(4),pen].join();if(b.key===key)return;b.key=key;
+  const v=i=>lerp(A[i],B[i],t),x=v(0),y=v(1),w=v(2),h=v(3),o=v(6),same=A[4]===B[4];
+  b.fill.setAttribute('x',x+4);b.fill.setAttribute('y',y+5);b.fill.setAttribute('width',w);b.fill.setAttribute('height',h);b.fill.setAttribute('opacity',o);
+  b.ps.forEach((p,i)=>{p.setAttribute('opacity',o);if(o>.01)p.setAttribute('d',d('rectangle',[x,y,w,h],n*11+i+1))});
+  [[b.ta,A,same?1:1-t*2.4],[b.tb,B,same?0:(t-.6)*2.5]].forEach(([e,S,a])=>{const s=Math.min(v(5),(w-14)/W(S[4]));
+    e.textContent!==S[4]&&(e.textContent=S[4]);e.setAttribute('x',x+w/2);e.setAttribute('y',y+h/2+s*.35);e.setAttribute('font-size',s);e.setAttribute('opacity',cl(a)*v(7))});
+}
+
+// ---- Camera ----
+const views=[{x:510,y:500,w:1000,h:940},{x:500,y:500,w:900,h:480},{x:500,y:500,w:900,h:480},{x:500,y:410,w:1000,h:680},{x:500,y:440,w:880,h:860},{x:500,y:500,w:510,h:940},{x:500,y:500,w:510,h:940},{x:530,y:540,w:900,h:800}];
+let area;
+function size(){const r=svg.getBoundingClientRect(),c=$('#caps').getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  area=innerWidth>=900?{x:c.width,y:0,w:r.width-c.width,h:r.height}:{x:0,y:50,w:r.width,h:r.height-c.height-54}}
+const shot=(i,T)=>{const v=views[i],k=Math.min(area.w/v.w,area.h/v.h)*.97;return i===0||i===7?{x:v.x,y:v.y,k}:{x:T.x+v.x*T.s,y:T.y+v.y*T.s,k:k/T.s}};
+const op=(e,v)=>{v=cl(v);e.setAttribute('opacity',v);e.style.display=v<.005?'none':''};
+const caps=[...document.querySelectorAll('#caps div')];
+const near=(t,i,r=.5)=>cl((r-Math.abs(t-i))*8);
+function render(t){
+  const i=Math.min(6,Math.floor(t)),s=ease(cl((t-i-.22)/.56)),e=i+s,after=e>6,T=after?T2:T1;
+  const a=shot(i,T),b=shot(i+1,T),k=Math.exp(lerp(Math.log(a.k),Math.log(b.k),s)),
+    f=Math.abs(a.k-b.k)<1e-3?s:(1/k-1/a.k)/(1/b.k-1/a.k),x=lerp(a.x,b.x,f),y=lerp(a.y,b.y,f);
+  cam.setAttribute('transform',`translate(${area.x+area.w/2-x*k} ${area.y+area.h/2-y*k}) scale(${k})`);
+  paper.setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.s})`);
+  const bg=after?1-(e-6)*6:(e-.75)*4;op(paperBg,bg);op(room,bg>=1?0:1);op(front,after?1:0);
+  op(early,after?0:1);op(late,after?1:0);op(sad,after?0:1);op(glad,after?1:0);op(night,after?0:1);
+  op(words,1-(e-2)*3);op(gmap,Math.min((e-2.7)*4,(3.25-e)*5));op(gbet,Math.min((e-3.6)*3,(4.3-e)*4));op(phone,(e-4.35)*3);op(gchat,(e-5.55)*3);
+  const A=order[i],B=order[i+1];let n=0;for(const q in things){const o=things[q];drawThing(o,o[A],o[B],s,n++)}
+  caps.forEach((c,j)=>{const v=near(t,j)*(j===0&&t<0?1:1);c.style.opacity=v;c.style.visibility=v>.01?'visible':'hidden'});
+}
+let cur=-1,target=0,dirty=true;
+const read=()=>{const r=$('#story').getBoundingClientRect();target=cl(-r.top/(r.height-innerHeight))*7;if(calm.matches)target=Math.round(target)};
+function tick(){if(cur<0||calm.matches)cur=target;const dl=target-cur;if(Math.abs(dl)>.0005||dirty){cur+=Math.abs(dl)<.001?dl:dl*.16;dirty=false;render(cur)}requestAnimationFrame(tick)}
+const boot=()=>{size();layout();read();dirty=true};
+boot();tick();document.fonts.load('700 40px "Shantell Sans"').then(boot,()=>{});
+addEventListener('scroll',read,{passive:true});addEventListener('resize',()=>{size();read();dirty=true});
+let fr=0;setInterval(()=>{if(!calm.matches&&!document.hidden)svg.dataset.f=fr=(fr+1)%3},170);
+$('#pen').onclick=()=>{pen=(pen+1)%3;$('#pen').textContent='Pen: '+pens[pen][0];inks.forEach(f=>f());dirty=true};
+}
+</script></body></html>
