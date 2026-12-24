@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>From sentence to screen, draft 1</title>
-<meta name="claude:search" content="A hand-drawn, scroll-driven portfolio home page draft. One sentence from a renter becomes highlighted nouns, an object map, an outcome bet, a phone screen and a chat-generated interface, then the view pulls back to the renter. Wobbly pen illustration on a warm paper ground.">
+<meta name="claude:search" content="A hand-drawn, scroll-driven portfolio home page draft. One sentence from a renter becomes highlighted nouns, an object map, an outcome bet, a phone screen and a chat-generated interface, then the view pulls back to the renter. An animated menu deals out hand-drawn cards. Wobbly pen illustration on a warm paper ground.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Shantell+Sans:wght@500;700&display=swap">
 <style>
@@ -13,17 +13,42 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f3dcb8}
 #art{position:absolute;inset:0;width:100%;height:100%;display:block}
 #art text{font-family:"Shantell Sans",ui-rounded,sans-serif;font-weight:700;fill:var(--ink)}
-#art[data-f="0"] .b1,#art[data-f="0"] .b2,#art[data-f="1"] .b0,#art[data-f="1"] .b2,#art[data-f="2"] .b0,#art[data-f="2"] .b1{display:none}
+body[data-f="0"] .b1,body[data-f="0"] .b2,body[data-f="1"] .b0,body[data-f="1"] .b2,body[data-f="2"] .b0,body[data-f="2"] .b1{display:none}
 #caps{position:absolute;left:0;right:0;bottom:0;height:30%;min-height:205px;background:var(--field);color:#fff8ec}
 #caps div{position:absolute;inset:0;padding:20px 20px 16px;opacity:0;max-width:620px;visibility:hidden}
 #caps h1,#caps h2{font-size:clamp(25px,6.6vw,44px)}#caps p{margin:0}
-#pen{position:absolute;top:12px;right:12px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);font:500 15px "Shantell Sans",sans-serif;cursor:pointer}
+#pen{position:absolute;top:18px;left:14px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);font:500 15px "Shantell Sans",sans-serif;cursor:pointer}
 #pen:focus-visible{outline:3px solid #1f5fd6;outline-offset:3px}
-@media(min-width:900px){#caps{top:0;right:auto;width:35%;height:auto}#caps div{padding:0 44px;display:flex;flex-direction:column;justify-content:center}#caps p{font-size:20px}#caps h1{font-size:50px}#pen{top:auto;bottom:16px;right:16px}}
+@media(min-width:900px){#caps{top:0;right:auto;width:35%;height:auto}#caps div{padding:0 44px;display:flex;flex-direction:column;justify-content:center}#caps p{font-size:20px}#caps h1{font-size:50px}#pen{top:auto;left:auto;bottom:16px;right:16px}}
 #end{padding:64px 20px 80px;max-width:760px;margin:auto}#end h2{font-size:34px}#end li{margin:.5em 0}
-</style></head><body>
+/* menu */
+#mb{position:fixed;z-index:12;top:10px;right:12px;width:60px;height:60px;padding:0;border:0;background:none;cursor:pointer}
+#mb svg{width:60px;height:60px;overflow:visible}#mb g.c{transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .2s;transform-origin:30px 30px}
+#mb:hover .c1{transform:translate(-3px,-3px) rotate(-7deg)}#mb:hover .c3{transform:translate(3px,3px) rotate(6deg)}
+#mb[aria-expanded=true] .c1{transform:translate(0,15px) rotate(45deg)}#mb[aria-expanded=true] .c2{opacity:0;transform:scale(.2)}#mb[aria-expanded=true] .c3{transform:translate(0,-15px) rotate(-45deg)}
+#mb:focus-visible,#menu button:focus-visible{outline:4px solid #fff0b8;outline-offset:4px;border-radius:8px}
+#menu{position:fixed;z-index:11;inset:0;background:#263a66;color:#fff8ec;visibility:hidden;clip-path:circle(0 at calc(100% - 42px) 40px);transition:clip-path .6s cubic-bezier(.6,0,.2,1),visibility 0s .6s;overflow:auto}
+#menu.on{visibility:visible;clip-path:circle(150% at calc(100% - 42px) 40px);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+#menu nav{position:relative;min-height:100%;max-width:1100px;margin:auto;padding:84px 22px 150px;display:flex;flex-direction:column;gap:14px}
+#menu nav button{position:relative;width:236px;height:104px;border:0;background:none;color:#2a211c;padding:0;cursor:pointer;font:700 40px "Shantell Sans",sans-serif;transform:translate(var(--x),-60vh) rotate(60deg) scale(.3);opacity:0;transition:transform .3s,opacity .2s}
+#menu nav button:nth-child(even){align-self:flex-end}
+#menu.on nav button{opacity:1;transform:rotate(var(--r));transition:transform .75s cubic-bezier(.3,1.4,.5,1) var(--d),opacity .2s var(--d)}
+#menu nav svg{position:absolute;left:0;top:0;width:236px;height:104px;overflow:visible}
+#menu nav b,#menu nav i{position:absolute;font-style:normal;line-height:1}#menu nav b{left:0;width:200px;top:16px;text-align:center}#menu nav i{right:0;width:150px;bottom:10px;font-size:18px;text-align:center}
+#menu nav button:hover svg,#menu nav button:focus-visible svg{animation:wig .4s steps(4) 2}
+@keyframes wig{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#moon{position:absolute;left:20px;bottom:12px;width:130px;height:130px;overflow:visible}#moon .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#menu p{position:absolute;left:168px;right:20px;bottom:42px;margin:0;max-width:300px}
+@media(max-width:899px){#menu nav{min-height:0;padding:78px 22px 12px;gap:6px}#moon{position:static;float:left;width:84px;height:84px;margin:0 14px 16px 22px}#menu p{position:static;max-width:none;padding:8px 20px 0 0;font-size:15px;line-height:1.4}}
+#mb{border-radius:50%;transition:background .3s}#mb[aria-expanded=true]{background:#fffaf0}#mb[aria-expanded=true] svg{transform:scale(.72)}
+@media(min-width:900px){#menu nav{flex-flow:row wrap;justify-content:space-evenly;align-content:center;gap:60px 160px;padding-bottom:190px}#menu nav button{zoom:1.35}#menu nav button:nth-child(even){align-self:auto;top:44px}}
+@media(prefers-reduced-motion:reduce){#menu,#menu *,#mb *{transition:none!important;animation:none!important}}
+</style></head><body data-f="0">
+<button id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 60 60" aria-hidden="true"></svg></button>
+<div id="menu"><nav aria-label="Main"></nav><svg id="moon" viewBox="0 0 130 130" aria-hidden="true"></svg><p>Each link is an object with one action. Only “story” goes anywhere in this draft.</p></div>
 <main><section id="story"><div id="stage">
-<svg id="art" data-f="0" role="img" aria-label="Hand-drawn story: a renter's sentence becomes an object map, a screen, and a chat reply on her phone"></svg>
+<svg id="art" role="img" aria-label="Hand-drawn story: a renter's sentence becomes an object map, a screen, and a chat reply on her phone"></svg>
 <div id="caps">
 <div><h1>I turn what people say into things they can use.</h1><p>Scroll to follow one sentence from a renter to a working interface.</p></div>
 <div><h2>It starts with a sentence</h2><p>In an interview, a renter tells me what keeps bugging her.</p></div>
@@ -181,7 +206,19 @@ function tick(){if(cur<0||calm.matches)cur=target;const dl=target-cur;if(Math.ab
 const boot=()=>{size();layout();read();dirty=true};
 boot();tick();document.fonts.load('700 40px "Shantell Sans"').then(boot,()=>{});
 addEventListener('scroll',read,{passive:true});addEventListener('resize',()=>{size();read();dirty=true});
-let fr=0;setInterval(()=>{if(!calm.matches&&!document.hidden)svg.dataset.f=fr=(fr+1)%3},170);
+let fr=0;setInterval(()=>{if(!calm.matches&&!document.hidden)document.body.dataset.f=fr=(fr+1)%3},170);
+// Menu: the same object cards, stacked as the button, dealt out as the links
+{const mb=$('#mb'),menu=$('#menu'),nav=$('#menu nav'),main=$('main'),ms=mb.firstElementChild;
+[[BLUE,8],[GREEN,23],[YEL,38]].forEach(([c,y],i)=>{const g=el('g',{class:'c c'+(i+1)},ms);ink(g,'rectangle',[6,y,48,13],{fill:c,w:3,k:.6})});
+[['story','watch it',-4],['work','look around',3],['writing','read it',2],['about','meet me',-3],['contact','say hi',-2]].forEach(([n,a,rot],i)=>{
+  const b=document.createElement('button');b.type='button';b.style.cssText=`--r:${rot}deg;--d:${.18+i*.07}s;--x:${i%2?0:40}vw`;
+  const v=el('svg',{'aria-hidden':'true'},b);ink(v,'rectangle',[4,4,192,66],{fill:BLUE,w:4});ink(v,'rectangle',[86,60,146,38],{fill:GREEN,w:3.5});
+  const t=document.createElement('b'),u=document.createElement('i');t.textContent=n;u.textContent=a;b.append(t,u);
+  if(!i)b.onclick=()=>{set(false);scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};nav.append(b)});
+const mo=$('#moon');ink(mo,'circle',[65,65,116],{fill:'#fff0b8',w:5});ink(mo,'circle',[94,36,16],{w:3,stroke:'#c9a94f'});ink(mo,'circle',[30,92,12],{w:3,stroke:'#c9a94f'});
+[46,80].forEach(x=>ink(el('g',{class:'eye'},mo),'ellipse',[x,60,9,15],{fill:INK,w:3}));ink(mo,'path',['M48 82 Q64 98 82 80'],{w:4});
+const set=o=>{menu.classList.toggle('on',o);menu.inert=!o;main.inert=o;mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':''};
+menu.inert=true;mb.onclick=()=>set(mb.getAttribute('aria-expanded')!=='true');addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){set(false);mb.focus()}})}
 $('#pen').onclick=()=>{pen=(pen+1)%3;$('#pen').textContent='Pen: '+pens[pen][0];inks.forEach(f=>f());dirty=true};
 }
 </script></body></html>
